@@ -1485,14 +1485,11 @@ footer .fine{opacity:.92}
 <!-- ========== 6 錄製準備 ========== -->
 <section class="page" id="rec" hidden>
   <div class="grid2">
-    <div class="sheet">
-      <h2>影片檔名＆錄製口白</h2>
-      <label class="f" for="stuName">姓名<input type="text" id="stuName" placeholder="例：安迪哥"></label>
-      <label class="f" for="recItem">認證項目<select id="recItem"></select></label>
-      <div><span class="muted" style="font-size:.85rem">影片檔名</span><div class="out" id="fileName"></div></div>
-      <div class="row"><button class="btn ghost" id="copyName">複製檔名</button></div>
-      <div><span class="muted" style="font-size:.85rem">錄製口白</span><div class="out" id="script" style="font-weight:500"></div></div>
-      <p class="muted" style="font-size:.85rem" id="scriptHint"></p>
+    <div class="sheet video">
+      <h2>童謠認證示範影片</h2>
+      <div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/i0RmESkVoUU" title="童謠認證示範影片" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="row"><a class="btn ghost" href="https://youtu.be/i0RmESkVoUU" target="_blank" rel="noopener">▶ 在 YouTube 開啟</a></div>
+      <p class="muted" style="font-size:.9rem">錄影前先看示範，了解認證影片該怎麼錄。</p>
     </div>
     <div class="sheet video">
       <h2>認證影片上傳操作說明</h2>
@@ -1502,10 +1499,21 @@ footer .fine{opacity:.92}
     </div>
   </div>
 
+  <div class="grid2">
+    <div class="sheet">
+      <h2>影片檔名＆錄製口白</h2>
+      <label class="f" for="stuName">姓名<input type="text" id="stuName" placeholder="例：安迪哥"></label>
+      <label class="f" for="recItem">認證項目<select id="recItem"></select></label>
+      <div><span class="muted" style="font-size:.85rem">影片檔名</span><div class="out" id="fileName"></div></div>
+      <div class="row"><button class="btn ghost" id="copyName">複製檔名</button></div>
+      <div><span class="muted" style="font-size:.85rem">錄製口白</span><div class="out" id="script" style="font-weight:500"></div></div>
+      <p class="muted" style="font-size:.85rem" id="scriptHint"></p>
+    </div>
   <div class="sheet">
     <div class="sec-head"><h2>拍攝檢核表</h2><span class="muted" id="chkCount"></span></div>
     <div class="prog"><i id="chkBar" style="width:0"></i></div>
     <ul class="checks" id="checks"></ul>
+  </div>
   </div>
 
   <div class="sheet">
@@ -1792,7 +1800,7 @@ footer .fine{opacity:.92}
       <div class="fn"><b>報名資訊</b><p>選上傳日期，算出當月截止日與隔月 15 日寄發結果；另有報名費用、各項限時與檔名格式。</p></div>
       <div class="fn"><b>評分規範</b><p>各冊聲音數、精準度四等級、規範說明，以及精準度試算。</p></div>
       <div class="fn"><b>劃記練習</b><p>母音紅圈、子音藍圈、節奏「-」、語調 1／•／4，右側自動統計語／子／母。</p></div>
-      <div class="fn"><b>錄製準備</b><p>檔名與口白產生器、上傳操作說明影片、拍攝檢核表。</p></div>
+      <div class="fn"><b>錄製準備</b><p>認證示範影片、上傳操作說明影片、檔名與口白產生器、拍攝檢核表。</p></div>
       <div class="fn"><b>模擬錄音</b><p>倒數後照提示整段錄音，每首閃綠框提示；錄完逐首回聽、篩出疑似沒錄到的段落、聽示範比較、下載。</p></div>
       <div class="fn"><b>模擬錄影</b><p>背板（純色、柔光、童謠圖）、鏡頭框或去背、定位框、提詞機一鏡到底；可全螢幕練習。</p></div>
       <div class="fn"><b>正式錄影</b><p>全螢幕錄影區，可選去背背景、美顏、預覽位置；提示不錄進影片；錄完先看一次再下載。</p></div>
