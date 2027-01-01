@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>童謠發音認證學習單</title>
-<meta name="claude:search" content="蕭博士 SoR 美語《童謠開星門》篇章發音認證的互動學習單。收錄精選六首與第一至三冊共 42 首童謠，可聽真人示範、看語調與注音積木、排練習日程、每日打卡、劃記練習、模擬錄音錄影，並查詢報名資訊與評分規範。藍、杏、米白配色。">
+<meta name="claude:search" content="蕭博士 SoR 美語《童謠開星門》篇章發音認證的互動學習單。收錄精選六首與第一至三冊共 42 首童謠，可聽真人示範、看語調與注音積木、排練習日程、每日打卡、劃記練習、通勤朗讀、模擬錄音錄影，並查詢報名資訊與評分規範。藍、杏、米白配色。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=Lexend:wght@400;500;600&display=swap">
 <style>
@@ -919,6 +919,45 @@ footer h2{color:#fff;font-size:clamp(1.8rem,4vw,2.3rem)}
 .cta:hover{background:#eef4fa}
 footer .fine{opacity:.92}
 @media (max-width:620px){.cta-row{display:grid;grid-template-columns:1fr 1fr}.cta{padding-inline:8px}}
+/* 通勤朗讀 */
+.cm-top{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
+.cm-cov{width:100%;height:auto;object-fit:contain;border-radius:16px;background:var(--tint)}
+.cm-now{display:grid;gap:10px;min-width:0}
+.cm-now h2{font-family:var(--f-display);font-size:clamp(1.8rem,5vw,2.5rem);letter-spacing:.06em}
+.cm-seek{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-family:var(--f-en);font-size:.88rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.cm-seek input{width:100%;height:32px;accent-color:var(--ink);margin:0}
+.cm-btns{display:flex;gap:16px;align-items:center;justify-content:center}
+.cm-b{width:56px;height:56px;border-radius:50%;border:0;background:var(--tint);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.cm-b:hover{background:var(--sky)}
+.cm-b svg{width:26px;height:26px;fill:currentColor}
+.cm-b.main{width:76px;height:76px;background:var(--apri);color:var(--on)}
+.cm-b.main:hover{background:var(--apri-h)}
+.cm-b.main svg{width:36px;height:36px}
+.cm-msg{text-align:center;min-height:1.6em;font-size:.9rem;color:var(--muted)}
+.cm-loop{border:1.5px solid var(--ink);border-radius:18px;margin:0;padding:clamp(14px,2.5vw,22px);display:grid;gap:14px;background:var(--paper);min-width:0}
+.cm-loop legend{font-family:var(--f-head);font-weight:900;font-size:1.25rem;padding:0 8px}
+.cm-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cm-mode{position:relative;display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:56px}
+.cm-mode:has(input:checked){background:var(--sky);border-color:var(--sky);color:var(--on)}
+.cm-mode:has(:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.cm-mode input{width:20px;height:20px;accent-color:var(--bar);flex:none;margin:0}
+.cm-mode b{display:block;line-height:1.3}.cm-mode small{display:block;line-height:1.35;opacity:.85}
+.cm-set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.cm-it{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;border-radius:12px;border:1px solid var(--line)}
+.cm-it label{display:grid;place-items:center;height:48px;cursor:pointer}
+.cm-it input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+.cm-it .t{display:grid;line-height:1.3;cursor:pointer;min-width:0}
+.cm-it .t b{font-family:var(--f-display);font-size:1.05rem}
+.cm-it .t span{font-family:var(--f-en);font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-it button{border:0;background:none;color:var(--ink);width:44px;height:44px;cursor:pointer;display:grid;place-items:center}
+.cm-it button svg{width:18px;height:18px;fill:currentColor}
+.cm-it.on{background:var(--gold-soft);border-color:var(--apri)}
+.cm-it:not(:has(input:checked)) .t{opacity:.55}
+.cm-ly{white-space:pre-wrap;font-family:var(--f-en);line-height:1.9;background:var(--tint);border-radius:12px;padding:12px 16px}
+.cm-ly.zh{font-family:var(--f-display);font-size:1.15rem}
+@media (max-width:720px){.cm-top{grid-template-columns:1fr}.cm-cov{max-height:230px;width:auto;max-width:100%;justify-self:center}.cm-now{text-align:center}.cm-modes{grid-template-columns:1fr;gap:8px}.cm-set{grid-template-columns:1fr 1fr}.cm-list{grid-template-columns:1fr}}
+.vol-head .row .btn{white-space:nowrap}
 </style>
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
@@ -933,9 +972,9 @@ footer .fine{opacity:.92}
     <button class="bar-btn" id="reloadBtn" aria-label="重新整理頁面">↻<span class="hide-s"> 重新整理</span></button>
     <button class="bar-btn theme-btn" id="themeBtn" aria-label="切換深淺色">◐</button>
   </div>
-  <div class="menu" id="menu" hidden><div class="wrap menu-grid"><div class="mg"><h4>總覽</h4><div class="mg-items"><button class="mtab" data-target="home">認證總覽</button></div></div><div class="mg"><h4>曲目</h4><div class="mg-items"><button class="mtab" data-target="pick">精選六首</button><button class="mtab" data-target="v1">第一冊</button><button class="mtab" data-target="v2">第二冊</button><button class="mtab" data-target="v3">第三冊</button><button class="mtab" data-target="sing">歡唱童謠</button><button class="mtab" data-target="team">童謠團練</button></div></div><div class="mg"><h4>練習</h4><div class="mg-items"><button class="mtab" data-target="checkin">每日打卡</button><button class="mtab" data-target="plan">練習日程</button><button class="mtab" data-target="review">重點複習</button><button class="mtab" data-target="mark">劃記練習</button><button class="mtab" data-target="note">筆記本</button></div></div><div class="mg"><h4>錄製</h4><div class="mg-items"><button class="mtab" data-target="rec">錄製準備</button><button class="mtab" data-target="mocka">模擬錄音</button><button class="mtab" data-target="mockv">模擬錄影</button><button class="mtab tab-rec" data-target="formal">正式錄影</button></div></div><div class="mg"><h4>報名</h4><div class="mg-items"><button class="mtab" data-target="time">報名資訊</button><button class="mtab" data-target="rules">評分規範</button></div></div><div class="mg"><h4>說明</h4><div class="mg-items"><button class="mtab" data-target="help">使用說明</button><button class="mtab" data-target="pre">序言後記</button></div></div></div></div>
+  <div class="menu" id="menu" hidden><div class="wrap menu-grid"><div class="mg"><h4>總覽</h4><div class="mg-items"><button class="mtab" data-target="home">認證總覽</button></div></div><div class="mg"><h4>曲目</h4><div class="mg-items"><button class="mtab" data-target="pick">精選六首</button><button class="mtab" data-target="v1">第一冊</button><button class="mtab" data-target="v2">第二冊</button><button class="mtab" data-target="v3">第三冊</button><button class="mtab" data-target="sing">歡唱童謠</button><button class="mtab" data-target="team">童謠團練</button></div></div><div class="mg"><h4>練習</h4><div class="mg-items"><button class="mtab" data-target="checkin">每日打卡</button><button class="mtab" data-target="commute">通勤朗讀</button><button class="mtab" data-target="plan">練習日程</button><button class="mtab" data-target="review">重點複習</button><button class="mtab" data-target="mark">劃記練習</button><button class="mtab" data-target="note">筆記本</button></div></div><div class="mg"><h4>錄製</h4><div class="mg-items"><button class="mtab" data-target="rec">錄製準備</button><button class="mtab" data-target="mocka">模擬錄音</button><button class="mtab" data-target="mockv">模擬錄影</button><button class="mtab tab-rec" data-target="formal">正式錄影</button></div></div><div class="mg"><h4>報名</h4><div class="mg-items"><button class="mtab" data-target="time">報名資訊</button><button class="mtab" data-target="rules">評分規範</button></div></div><div class="mg"><h4>說明</h4><div class="mg-items"><button class="mtab" data-target="help">使用說明</button><button class="mtab" data-target="pre">序言後記</button></div></div></div></div>
 </header>
-<nav class="tabstrip" aria-label="分頁"><div class="wrap"><div class="tabs" id="tabs" role="tablist"><div class="tg"><span class="tgl">總覽</span><button class="tab" data-target="home">認證總覽</button></div><div class="tg"><span class="tgl">曲目</span><button class="tab" data-target="pick">精選六首</button><button class="tab" data-target="v1">第一冊</button><button class="tab" data-target="v2">第二冊</button><button class="tab" data-target="v3">第三冊</button><button class="tab" data-target="sing">歡唱童謠</button><button class="tab" data-target="team">童謠團練</button></div><div class="tg"><span class="tgl">練習</span><button class="tab" data-target="checkin">每日打卡</button><button class="tab" data-target="plan">練習日程</button><button class="tab" data-target="review">重點複習</button><button class="tab" data-target="mark">劃記練習</button><button class="tab" data-target="note">筆記本</button></div><div class="tg"><span class="tgl">錄製</span><button class="tab" data-target="rec">錄製準備</button><button class="tab" data-target="mocka">模擬錄音</button><button class="tab" data-target="mockv">模擬錄影</button><button class="tab tab-rec" data-target="formal">正式錄影</button></div><div class="tg"><span class="tgl">報名</span><button class="tab" data-target="time">報名資訊</button><button class="tab" data-target="rules">評分規範</button></div><div class="tg"><span class="tgl">說明</span><button class="tab" data-target="help">使用說明</button><button class="tab" data-target="pre">序言後記</button></div></div></div></nav>
+<nav class="tabstrip" aria-label="分頁"><div class="wrap"><div class="tabs" id="tabs" role="tablist"><div class="tg"><span class="tgl">總覽</span><button class="tab" data-target="home">認證總覽</button></div><div class="tg"><span class="tgl">曲目</span><button class="tab" data-target="pick">精選六首</button><button class="tab" data-target="v1">第一冊</button><button class="tab" data-target="v2">第二冊</button><button class="tab" data-target="v3">第三冊</button><button class="tab" data-target="sing">歡唱童謠</button><button class="tab" data-target="team">童謠團練</button></div><div class="tg"><span class="tgl">練習</span><button class="tab" data-target="checkin">每日打卡</button><button class="tab" data-target="commute">通勤朗讀</button><button class="tab" data-target="plan">練習日程</button><button class="tab" data-target="review">重點複習</button><button class="tab" data-target="mark">劃記練習</button><button class="tab" data-target="note">筆記本</button></div><div class="tg"><span class="tgl">錄製</span><button class="tab" data-target="rec">錄製準備</button><button class="tab" data-target="mocka">模擬錄音</button><button class="tab" data-target="mockv">模擬錄影</button><button class="tab tab-rec" data-target="formal">正式錄影</button></div><div class="tg"><span class="tgl">報名</span><button class="tab" data-target="time">報名資訊</button><button class="tab" data-target="rules">評分規範</button></div><div class="tg"><span class="tgl">說明</span><button class="tab" data-target="help">使用說明</button><button class="tab" data-target="pre">序言後記</button></div></div></div></nav>
 
 <main class="wrap">
 
@@ -1075,6 +1114,64 @@ footer .fine{opacity:.92}
       <h3 class="h-ink">打卡徽章</h3>
       <div class="ck-badges" id="ckBadges"></div>
       <p class="muted small">連續打卡最長紀錄會保留；中斷了也沒關係，明天再開始就好。打卡紀錄只存在這台裝置，換裝置前請到「★ 重點複習」匯出備份。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 通勤朗讀 ========== -->
+<section class="page" id="commute" hidden>
+  <div class="sheet cm-top">
+    <img class="cm-cov" id="cmCov" alt="">
+    <div class="cm-now">
+      <p class="eyebrow" id="cmWhat">通勤朗讀</p>
+      <h2 id="cmZh"></h2>
+      <p class="en muted" id="cmEn"></p>
+      <div class="cm-seek"><span id="cmT">0:00</span><input type="range" id="cmSeek" min="0" max="1000" value="0" aria-label="播放進度"><span id="cmD">0:00</span></div>
+      <div class="cm-btns">
+        <button class="cm-b" id="cmPrev" aria-label="上一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h3v14H6zM20 5v14L9.5 12z"/></svg></button>
+        <button class="cm-b main" id="cmPlay" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+        <button class="cm-b" id="cmNext" aria-label="下一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5h3v14h-3zM4 5v14l10.500-7z"/></svg></button>
+      </div>
+      <p class="cm-msg" id="cmMsg" role="status"></p>
+    </div>
+  </div>
+
+  <fieldset class="cm-loop">
+    <legend>循環播放</legend>
+    <div class="cm-modes" id="cmModes">
+      <label class="cm-mode" for="cmL0"><input type="radio" name="cmLoop" id="cmL0" value="off"><span><b>播完停止</b><small>勾選的曲目播一輪</small></span></label>
+      <label class="cm-mode" for="cmL1"><input type="radio" name="cmLoop" id="cmL1" value="all"><span><b>清單循環</b><small>勾選的曲目從頭再播</small></span></label>
+      <label class="cm-mode" for="cmL2"><input type="radio" name="cmLoop" id="cmL2" value="one"><span><b>單首循環</b><small>一直重複目前這首</small></span></label>
+    </div>
+    <div class="cm-set">
+      <label class="f" for="cmVoice">朗讀內容<select id="cmVoice"></select></label>
+      <label class="f" for="cmRep">每首連播<select id="cmRep"><option value="1">1 遍</option><option value="2">2 遍</option><option value="3">3 遍</option><option value="5">5 遍</option></select></label>
+      <label class="f" for="cmRate">語速<select id="cmRate"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1">1×</option><option value="1.25">1.25×</option></select></label>
+      <label class="f" for="cmSleep">定時停止<select id="cmSleep"><option value="0">不限時</option><option value="15">15 分鐘</option><option value="30">30 分鐘</option><option value="45">45 分鐘</option><option value="60">60 分鐘</option></select></label>
+    </div>
+  </fieldset>
+
+  <div class="sheet">
+    <div class="sec-head"><h2>播放清單</h2><span class="muted" id="cmCount"></span></div>
+    <div class="segs" id="cmVol"></div>
+    <div class="row"><button class="btn ghost" id="cmAll">全選</button><button class="btn ghost" id="cmNone">全不選</button><button class="btn ghost" id="cmStar">只選星號曲目</button></div>
+    <ol class="cm-list" id="cmList"></ol>
+  </div>
+
+  <div class="grid2">
+    <div class="sheet">
+      <h3>目前這首的文字</h3>
+      <div class="cm-ly" id="cmLy"></div>
+    </div>
+    <div class="sheet">
+      <h3>鎖屏與離線播放</h3>
+      <ul class="dots">
+        <li>按播放後就可以鎖定螢幕。鎖屏畫面會顯示曲名，可暫停、上一首、下一首；耳機按鍵也能用。</li>
+        <li>請用 <b>Safari 或 Chrome</b> 開啟。在 LINE、Facebook 裡直接點開的網頁，鎖屏後可能會停止。</li>
+        <li>沿路訊號不穩時，出門前先按下方按鈕載入。載入後保持這個分頁開著，沒有網路也能播。</li>
+        <li>開車或騎車時，請先設定好再出發。</li>
+      </ul>
+      <div class="row"><button class="btn sky" id="cmLoad">先載入這份清單</button><span class="muted small" id="cmLoadMsg" role="status"></span></div>
     </div>
   </div>
 </section>
@@ -1663,6 +1760,7 @@ footer .fine{opacity:.92}
       <li><button data-target="home">認證總覽</button><span>看示範影片，了解四個認證項目與流程</span></li>
       <li><button data-target="plan">練習日程</button><span>選項目與 1 個月／2 個月目標，排出每天的練習</span></li>
       <li><button data-target="v1">各冊曲目頁</button><span>點曲名進入，看圖、聽真人示範、讀短文、錄自己唸；按 ☆ 加入重點複習</span></li>
+      <li><button data-target="commute">通勤朗讀</button><span>搭車、走路時連續聽，鎖屏也能播，可循環播放</span></li>
       <li><button data-target="review">重點複習</button><span>星號曲目洗牌練習，標記會了／再練；換裝置前先匯出備份</span></li>
       <li><button data-target="mark">劃記練習</button><span>用紅藍綠筆替自己的錄音劃記</span></li>
       <li><button data-target="rules">評分規範</button><span>輸入錯誤數，試算精準度等級</span></li>
@@ -1685,6 +1783,7 @@ footer .fine{opacity:.92}
       <div class="fn"><b>🎙 句子語音練習</b><p>曲目頁的真人示範：① 逐字朗讀、② 慢速分解、③ 一般語速、④ 朗誦讀經、⑤ 中文翻譯五種模式，可調速；邊聽邊看歌詞，點句子看「自然語流解析」；錄下自己唸，和示範對照回放。</p></div>
       <div class="fn"><b>歡唱童謠</b><p>兩個播放清單可切換：歌唱學童謠第一冊（14 首）、SoR 第五階段文意理解（9 支）；附歡唱三步驟與每日歡唱次數紀錄。</p></div>
       <div class="fn"><b>童謠團練</b><p>第一～三冊團練影片播放清單，可切換冊別，下方列出本冊曲目，點曲名直接進入曲目頁對照歌詞。</p></div>
+      <div class="fn"><b>通勤朗讀</b><p>選曲目與朗讀內容連續播放，鎖定螢幕也能繼續聽；可選播完停止、清單循環或單首循環，另有每首連播遍數、語速與定時停止。</p></div>
       <div class="fn"><b>每日打卡</b><p>每天的鼓勵小語、勾選今天練了什麼並寫一句心得、連續天數與最長紀錄、貼圖打卡月曆、1～100 天徽章；首頁也會顯示今日小語與打卡狀態。</p></div>
       <div class="fn"><b>筆記本</b><p>三種方格紙，可打字、手寫（紅藍綠筆、橡皮擦、復原），還有 18 張童謠小夥伴貼圖可拖曳、縮放；分成重點摘要、心得分享、塗鴉，自動儲存，可存成圖片。</p></div>
       <div class="fn"><b>重點複習</b><p>星號曲目一輪一輪洗牌練習：先看中文曲名與積木圖自己唸，再翻開核對、聽示範，標記會了或再練。備份可匯出、匯入，跨裝置接著學。</p></div>
@@ -1751,6 +1850,11 @@ footer .fine{opacity:.92}
 </main>
 
 <audio id="rbAudio" preload="none" playsinline hidden></audio>
+<audio id="cmAudio" preload="auto" playsinline hidden></audio>
+<div class="read-bar" id="cmBar" hidden role="region" aria-label="通勤朗讀控制列"><div class="rb-inner">
+  <div class="rb-info"><span class="rb-vol">通勤朗讀</span><span class="rb-now" id="cmBarNow"></span></div>
+  <div class="rb-btns"><button class="rb-b rb-main" id="cmBarPlay">暫停</button><button class="rb-b" id="cmBarNext">下一首</button><button class="rb-b" data-target="commute">回清單</button><button class="rb-b rb-stop" id="cmBarStop">停止</button></div>
+</div></div>
 <div class="read-bar" id="readBar" hidden role="region" aria-label="連續朗讀控制列">
   <div class="rb-inner">
     <div class="rb-info"><span class="rb-vol" id="rbVol"></span><span class="rb-now" id="rbNow"></span><div class="rb-track"><i id="rbProg"></i></div></div>
@@ -1925,7 +2029,7 @@ function songsOf(key){
 }
 
 /* ---------- 分頁導覽（data-target） ---------- */
-const PAGES=["home","pick","v1","v2","v3","song","sing","team","checkin","plan","review","pre","time","rules","mark","rec","mocka","mockv","formal","note","help"];
+const PAGES=["home","pick","v1","v2","v3","song","sing","team","checkin","commute","plan","review","pre","time","rules","mark","rec","mocka","mockv","formal","note","help"];
 function go(id,scroll=true){
   if(!PAGES.includes(id)) id="home";
   PAGES.forEach(p=>{$("#"+p).hidden = p!==id});
@@ -1937,6 +2041,7 @@ function go(id,scroll=true){
   if(typeof stuLeave==="function") stuLeave(id);
   if(id==="note"&&typeof noteShown==="function") requestAnimationFrame(noteShown);
   if(id==="checkin"&&typeof ckRender==="function") ckRender();
+  if(typeof cmUi==="function") cmUi();
   if(scroll) window.scrollTo({top:0,behavior:"smooth"});
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-target]");if(!b)return;e.preventDefault();
@@ -1951,6 +2056,7 @@ if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pick
 function speak(text){
   if(!("speechSynthesis" in window)) return;
   if(typeof READER!=="undefined"&&READER.active) stopReading();
+  if(typeof cmPause==="function") cmPause();
   speechSynthesis.cancel(); clearInterval(ttsTimer);
   const u=new SpeechSynthesisUtterance(text); const ac=(typeof VL!=="undefined")?VL.acc:"us", vv=(typeof bestVoice==="function")?(bestVoice(ac)||voice):voice; if(vv) u.voice=vv; u.lang=ac==="uk"?"en-GB":"en-US"; u.rate=.9;
   u.onend=u.onerror=()=>clearInterval(ttsTimer);
@@ -1982,7 +2088,7 @@ function buildVol(k){
         <h2>${v.name}</h2>
         <div class="stats">${stats}</div>
         <p class="muted" style="font-size:.93rem">${v.note}</p>
-        <div class="row"><button class="btn ghost" data-target="plan" data-planvol="${k}">排練習日程</button><button class="btn rose" data-target="rec" data-recvol="${k}">● 用這項練習錄製</button></div>
+        <div class="row"><button class="btn ghost" data-target="plan" data-planvol="${k}">排練習日程</button><button class="btn sky" data-cmvol="${k}">通勤朗讀</button><button class="btn rose" data-target="rec" data-recvol="${k}">● 用這項練習錄製</button></div>
       </div>
     </div>
   </div>
@@ -3398,6 +3504,128 @@ $("#reloadBtn").addEventListener("click",()=>location.reload());
 /* ---------- 深淺色 ---------- */
 (()=>{const t=store.get("theme",null);if(t)document.documentElement.dataset.theme=t})();
 $("#themeBtn").addEventListener("click",()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";store.set("theme",r.dataset.theme)});
+
+/* ---------- 通勤朗讀：單一 <audio> 連續換曲＋Media Session，鎖屏可續播 ----------
+   換曲一定要在 ended 事件裡「同步」設定 src 並 play()，中間不可用 setTimeout 或 await，否則鎖屏後會停。 */
+const CMV={read:["大蒨老師朗讀",["read"]],nat:["蕭博士 一般語速",["nat"]],chant:["蕭博士 朗誦讀經",["chant"]],slow:["蕭博士 慢速分解",["slow"]],zh:["蕭博士 中文翻譯",["zh"]],ez:["英文一般語速＋中文翻譯",["nat","zh"]]};
+var CM={a:$("#cmAudio"),vol:store.get("cmVol","v1"),off:store.get("cmOff",{}),voice:store.get("cmVoice","read"),loop:store.get("cmLoop","all"),rep:store.get("cmRep",1),rate:store.get("cmRate",1),sleep:0,cur:null,done:0,blob:{},live:false,err:false};
+if(!VOLS[CM.vol])CM.vol="v1"; if(!CMV[CM.voice])CM.voice="read";
+const cmIco=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4v16l13-8z"}"/></svg>`;
+const cmKey=s=>`v${s.vol}-${pad(s.no)}`;
+function cmSrc(s,p){const d=DETAIL[cmKey(s)]||{};return p==="read"?d.read:vlSrc(d,p)}
+function cmOn(s){return !(CM.off[CM.vol]||[]).includes(cmKey(s))}
+function cmQueue(){return songsOf(CM.vol).flatMap((s,i)=>cmOn(s)?CMV[CM.voice][1].map((p,j)=>({s,p,j,i,u:cmSrc(s,p)})).filter(x=>x.u):[])}
+function cmAt(q){return CM.cur?q.findIndex(x=>x.u===CM.cur.u):-1}
+/* 下一段：每首（英＋中算一組）先播滿指定遍數，再換下一首 */
+function cmStep(dir,manual){
+  const q=cmQueue(); if(!q.length)return null;
+  const i=cmAt(q), c=CM.cur;
+  if(i<0){if(!c)return q[0];const n=q.findIndex(x=>x.i>c.i);CM.done=0;return dir<0?(q.filter(x=>x.i<c.i&&x.j===0).pop()||q[0]):n>=0?q[n]:(CM.loop==="off"&&!manual?null:q[0])}
+  const first=q.findIndex(x=>x.i===c.i);
+  if(!manual){
+    if(q[i+1]&&q[i+1].i===c.i)return q[i+1];
+    if(CM.loop==="one"||CM.done+1<CM.rep){CM.done++;return q[first]}
+  }
+  CM.done=0;
+  if(dir<0){const p=q.slice(0,first).filter(x=>x.j===0);return p.length?p[p.length-1]:q.filter(x=>x.j===0).pop()}
+  const n=q.findIndex(x=>x.i>c.i); return n>=0?q[n]:(CM.loop==="off"&&!manual?null:q[0]);
+}
+function cmFetch(u){if(CM.blob[u])return Promise.resolve(true);return fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{CM.blob[u]=URL.createObjectURL(b);return true}).catch(()=>false)}
+function cmAudioMode(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
+function cmPlay(x){
+  if(x){CM.cur=x;CM.err=false;CM.a.src=CM.blob[x.u]||x.u}
+  else if(CM.err&&CM.cur){CM.err=false;CM.a.src=CM.blob[CM.cur.u]||CM.cur.u}
+  if(!CM.cur){const q=cmQueue();if(!q.length){$("#cmMsg").textContent="請先在播放清單勾選曲目";return}CM.done=0;return cmPlay(q[0])}
+  CM.live=true;cmAudioMode("playback");
+  CM.a.defaultPlaybackRate=CM.a.playbackRate=CM.rate;
+  CM.a.loop=CM.loop==="one"&&CMV[CM.voice][1].length===1;
+  const p=CM.a.play(); if(p&&p.catch)p.catch(e=>{if(e&&e.name==="NotAllowedError")$("#cmMsg").textContent="請再按一次播放"});
+  cmMeta();cmUi();
+}
+function cmPause(){if(CM&&CM.a&&!CM.a.paused)CM.a.pause()}
+function cmStop(){CM.live=false;cmPause();try{CM.a.currentTime=0}catch(e){}if("mediaSession" in navigator)navigator.mediaSession.playbackState="none";cmUi()}
+function cmEnded(){
+  if(cmSlept())return;
+  const n=cmStep(1,false);
+  if(n){if(n.u===CM.cur.u){CM.a.currentTime=0;cmPlay()}else cmPlay(n)}
+  else{CM.live=false;CM.cur=cmQueue()[0]||CM.cur;if(CM.cur)CM.a.src=CM.blob[CM.cur.u]||CM.cur.u;$("#cmMsg").textContent="這份清單播完了";cmUi()}
+}
+function cmSlept(){if(CM.sleep&&Date.now()>=CM.sleep){CM.sleep=0;$("#cmSleep").value="0";CM.a.pause();$("#cmMsg").textContent="定時時間到，已停止";return true}return false}
+function cmMeta(){
+  if(!("mediaSession" in navigator)||!CM.cur)return;
+  const {s,p}=CM.cur, im=IMGS["s-"+cmKey(s)], art=[];
+  if(im)art.push({src:im,type:"image/webp"});
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:`${pad(s.no)} ${s.zh} ${s.en}`,artist:CMV[CM.voice][1].length>1?(p==="zh"?"蕭博士 中文翻譯":"蕭博士 一般語速"):CMV[CM.voice][0],album:`篇章發音認證 ${VOLS[CM.vol].short}`,artwork:art})}catch(e){}
+}
+if("mediaSession" in navigator){const h=(k,f)=>{try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}};
+  h("play",()=>cmPlay());h("pause",cmPause);h("stop",cmStop);
+  h("previoustrack",()=>cmGo(-1));h("nexttrack",()=>cmGo(1));
+  h("seekto",d=>{if(CM.cur&&d.seekTime!=null)CM.a.currentTime=d.seekTime})}
+function cmGo(dir){if(dir<0&&CM.a.currentTime>4){CM.a.currentTime=0;return cmPlay()}const n=cmStep(dir,true);if(n){if(CM.cur&&n.u===CM.cur.u){CM.a.currentTime=0;cmPlay()}else cmPlay(n)}}
+function cmTime(){
+  const d=CM.a.duration||0,c=CM.a.currentTime||0;
+  $("#cmT").textContent=fmt(Math.floor(c));$("#cmD").textContent=fmt(Math.floor(d));
+  if(!CM.drag)$("#cmSeek").value=d?c/d*1000:0;
+  if("mediaSession" in navigator&&navigator.mediaSession.setPositionState&&isFinite(d)&&d>0)try{navigator.mediaSession.setPositionState({duration:d,position:Math.min(c,d),playbackRate:CM.a.playbackRate||1})}catch(e){}
+}
+function cmUi(){
+  if(!CM||!CM.ready)return;
+  const q=cmQueue(), x=CM.cur||q[0], on=!CM.a.paused, n=new Set(q.map(y=>y.i)).size;
+  $("#cmPlay").innerHTML=cmIco(on);$("#cmPlay").setAttribute("aria-label",on?"暫停":"播放");
+  if(x){$("#cmZh").textContent=x.s.zh;$("#cmEn").textContent=x.s.en;
+    const im=IMGS["s-"+cmKey(x.s)]||IMGS[VOLS[CM.vol].img];if($("#cmCov").src!==im)$("#cmCov").src=im;
+    $("#cmWhat").textContent=`${VOLS[x.s.vol?"v"+x.s.vol:CM.vol].short} 第 ${x.s.no} 首，${CMV[CM.voice][0]}`;
+    const z=x.p==="zh";$("#cmLy").textContent=(z?ZH_CHANT[cmKey(x.s)]:x.s.ly||SONGS["v"+x.s.vol][x.s.no-1][2])||"";$("#cmLy").classList.toggle("zh",z)}
+  else{$("#cmZh").textContent="尚未選曲";$("#cmEn").textContent="";$("#cmLy").textContent=""}
+  $("#cmCount").textContent=`已選 ${n} 首`;
+  $("#cmRep").disabled=CM.loop==="one";
+  $$("#cmList .cm-it").forEach(l=>l.classList.toggle("on",!!CM.cur&&l.dataset.k===cmKey(CM.cur.s)));
+  const other=$("#commute").hidden, rd=typeof READER!=="undefined"&&READER.active, bar=CM.live&&other&&!rd;
+  $("#cmBar").hidden=!bar;if(!rd)document.body.classList.toggle("has-readbar",bar);
+  if(x)$("#cmBarNow").textContent=`${x.s.zh} ${x.s.en}`;$("#cmBarPlay").textContent=on?"暫停":"繼續";
+}
+function cmDraw(){
+  $$("#cmVol .seg").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===CM.vol));
+  $("#cmList").innerHTML=songsOf(CM.vol).map(s=>{const k=cmKey(s);return `<li class="cm-it" data-k="${k}"><label for="cm-${k}"><input type="checkbox" id="cm-${k}" ${cmOn(s)?"checked":""} aria-label="加入播放：${s.zh}"></label><span class="t" data-cmgo="${k}"><b>${CM.vol==="pick"?"":pad(s.no)+" "}${s.zh}</b><span>${esc(s.en)}</span></span><button data-cmgo="${k}" aria-label="從${s.zh}開始播放">${cmIco(false)}</button></li>`}).join("");
+  cmUi();
+}
+function cmSetOff(l){CM.off[CM.vol]=l;store.set("cmOff",CM.off);cmDraw()}
+function cmPickVol(v){if(v!==CM.vol){cmPause();CM.live=false;CM.vol=v;CM.cur=null;CM.done=0;store.set("cmVol",v);CM.a.removeAttribute("src")}cmDraw()}
+$("#cmVol").innerHTML=Object.entries(VOLS).map(([k,v])=>`<button class="seg" data-v="${k}">${v.short.replace("童謠","")}</button>`).join("");
+$("#cmVoice").innerHTML=Object.entries(CMV).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
+$("#cmVoice").value=CM.voice;$("#cmRep").value=CM.rep;$("#cmRate").value=CM.rate;
+{const m=$(`#cmModes input[value="${CM.loop}"]`)||$("#cmL1");m.checked=true}
+$("#cmVol").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)cmPickVol(b.dataset.v)});
+$("#cmModes").addEventListener("change",e=>{CM.loop=e.target.value;store.set("cmLoop",CM.loop);CM.a.loop=CM.loop==="one"&&CMV[CM.voice][1].length===1;cmUi()});
+$("#cmRep").addEventListener("change",e=>{CM.rep=+e.target.value;store.set("cmRep",CM.rep)});
+$("#cmRate").addEventListener("change",e=>{CM.rate=+e.target.value;store.set("cmRate",CM.rate);CM.a.defaultPlaybackRate=CM.a.playbackRate=CM.rate});
+$("#cmSleep").addEventListener("change",e=>{const m=+e.target.value;CM.sleep=m?Date.now()+m*6e4:0;if(m){const d=new Date(CM.sleep);$("#cmMsg").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())} 停止播放`}else $("#cmMsg").textContent=""});
+$("#cmVoice").addEventListener("change",e=>{const on=!CM.a.paused,i=CM.cur&&CM.cur.i;CM.voice=e.target.value;store.set("cmVoice",CM.voice);CM.done=0;
+  if(CM.cur){const x=cmQueue().find(y=>y.i===i)||cmQueue()[0];if(x&&on)cmPlay(x);else{cmPause();CM.cur=x||null;if(x)CM.a.src=CM.blob[x.u]||x.u}}cmUi()});
+$("#cmList").addEventListener("change",e=>{const k=e.target.closest(".cm-it").dataset.k,o=new Set(CM.off[CM.vol]||[]);e.target.checked?o.delete(k):o.add(k);CM.off[CM.vol]=[...o];store.set("cmOff",CM.off);cmUi()});
+$("#cmList").addEventListener("click",e=>{const b=e.target.closest("[data-cmgo]");if(!b)return;const k=b.dataset.cmgo,o=CM.off[CM.vol]||[];if(o.includes(k))cmSetOff(o.filter(x=>x!==k));CM.done=0;$("#cmMsg").textContent="";cmPlay(cmQueue().find(x=>cmKey(x.s)===k))});
+$("#cmAll").addEventListener("click",()=>cmSetOff([]));
+$("#cmNone").addEventListener("click",()=>cmSetOff(songsOf(CM.vol).map(cmKey)));
+$("#cmStar").addEventListener("click",()=>{const L=songsOf(CM.vol),s=L.filter(x=>isStar(sKey(x)));if(!s.length){$("#cmCount").textContent="這一項還沒有星號曲目";return}cmSetOff(L.filter(x=>!s.includes(x)).map(cmKey))});
+$("#cmPlay").addEventListener("click",()=>{$("#cmMsg").textContent="";CM.a.paused?cmPlay():cmPause()});
+$("#cmPrev").addEventListener("click",()=>cmGo(-1));$("#cmNext").addEventListener("click",()=>cmGo(1));
+$("#cmBarPlay").addEventListener("click",()=>CM.a.paused?cmPlay():cmPause());$("#cmBarNext").addEventListener("click",()=>cmGo(1));$("#cmBarStop").addEventListener("click",cmStop);
+$("#cmSeek").addEventListener("input",()=>{CM.drag=true});
+$("#cmSeek").addEventListener("change",e=>{CM.drag=false;if(CM.a.duration)CM.a.currentTime=e.target.value/1000*CM.a.duration});
+$("#cmLoad").addEventListener("click",async e=>{const b=e.currentTarget,q=cmQueue();if(!q.length){$("#cmLoadMsg").textContent="請先勾選曲目";return}b.disabled=true;let ok=0;
+  for(const x of q){if(await cmFetch(x.u))ok++;$("#cmLoadMsg").textContent=`載入中 ${ok} / ${q.length}`}
+  b.disabled=false;$("#cmLoadMsg").textContent=ok===q.length?`已載入 ${ok} 段，可以離線播放`:`載入 ${ok} / ${q.length} 段，請檢查網路後再按一次`});
+CM.a.addEventListener("ended",cmEnded);
+CM.a.addEventListener("timeupdate",()=>{cmTime();cmSlept()});
+CM.a.addEventListener("loadedmetadata",()=>{CM.a.playbackRate=CM.rate;cmTime()});
+CM.a.addEventListener("play",()=>{if("mediaSession" in navigator)navigator.mediaSession.playbackState="playing";cmUi()});
+CM.a.addEventListener("pause",()=>{if("mediaSession" in navigator&&CM.live)navigator.mediaSession.playbackState="paused";if(!CM.a.ended)cmAudioMode("auto");cmUi()});
+CM.a.addEventListener("playing",()=>{if(!CM.sleep)$("#cmMsg").textContent="";const keep=CM.done,n=cmStep(1,false);CM.done=keep;if(n)cmFetch(n.u)});
+CM.a.addEventListener("error",()=>{if(!CM.cur||!CM.a.getAttribute("src"))return;
+  const q=cmQueue(),i=cmAt(q),n=[...q.slice(i+1),...q.slice(0,Math.max(0,i))].find(x=>CM.blob[x.u]);
+  if(n&&CM.live&&CM.loop!=="one"){CM.done=0;cmPlay(n)}else{$("#cmMsg").textContent="音檔載入失敗，請檢查網路後再按播放";CM.cur=Object.assign({},CM.cur);CM.err=true;cmUi()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cmvol]");if(b){cmPickVol(b.dataset.cmvol);go("commute")}if(e.target.closest("[data-readall]"))setTimeout(cmUi,0)});
+CM.ready=true;cmDraw();
 
 /* ---------- 啟動 ---------- */
 updateRec();
