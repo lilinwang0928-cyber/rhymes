@@ -952,6 +952,7 @@ footer .fine{opacity:.92}
 .cm-it .t span{font-family:var(--f-en);font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cm-it button{border:0;background:none;color:var(--ink);width:44px;height:44px;cursor:pointer;display:grid;place-items:center}
 .cm-it button svg{width:18px;height:18px;fill:currentColor}
+.cm-it.na button{visibility:hidden}.cm-it.na .t,.cm-it.na label{cursor:default}
 .cm-it.on{background:var(--gold-soft);border-color:var(--apri)}
 .cm-it:not(:has(input:checked)) .t{opacity:.55}
 .cm-ly{white-space:pre-wrap;font-family:var(--f-en);line-height:1.9;background:var(--tint);border-radius:12px;padding:12px 16px}
@@ -1973,7 +1974,7 @@ const READ_CH={v1:[0,12.11,34.17,46.33,63.66,102.59,125.15,146.2,153.67,165.43,1
   v2:[0,16.5,35.67,51.26,67.62,79.86,99.38,116.64,129.4,138.34,159.96,169.41,196.55,208.91],
   v3:[0,34.76,51.83,63.66,77.86,91.18,105.37,128.51,141.78,152.64,165.43,183.87,204.07,211.97]};
 /* 奕安老師全冊示範（認證示範影片的聲音）：ch 為每首的起點秒數 */
-const YIAN={v1:{src:"audio/v1-yian-full.mp3",ch:[0,13.8,26,34.4,50.3,73,88,102.9,112.3,123.9,140.8,156.7,169.3,182.9]}};
+const YIAN={v1:{src:"audio/v1-yian-full.mp3",ch:[0,11.2,25.5,34.3,47.4,72.8,87.8,102.8,112.1,123.7,140.7,156.4,169.1,182.7]}};
 const FULL_AUDIO={v1:"audio/v1-full.mp3",v2:"audio/v2-full.mp3",v3:"audio/v3-full.mp3"};
 const CHAPTERS={v1:[],v2:[0,23.78,45.28,63.04,88.27,99.99,123.65,151.81,169.4,179.72,208.22,219.71,257.73,269.09],v3:[0,43.73,70.58,86.46,107.71,124.04,145.49,166.94,183.18,196.1,211.73,234.45,259.05,269.23]};
 /* 中文翻譯唸童謠（蕭博士中文翻譯文字），一行一句 */
@@ -2109,7 +2110,7 @@ function buildVol(k){
       <span class="muted small fa-time" data-ftime="${k}"></span></div>
   </div>`:""}
   ${YIAN[k]?`<div class="sheet full-audio" data-yian="${k}">
-    <div class="sec-head"><span class="pill" role="heading" aria-level="3">奕安老師全冊示範</span><span class="muted small">一次連續唸完 14 首，可對照認證節奏</span></div>
+    <div class="sec-head"><span class="pill" role="heading" aria-level="3">奕安老師全冊示範</span><span class="muted small">一次連續唸完 14 首，可對照認證節奏；想逐首或循環聽，請用通勤朗讀</span></div>
     <audio controls preload="metadata" src="${YIAN[k].src}"></audio>
     <div class="row"><span class="muted small">播放速度</span>${[0.75,0.9,1,1.25].map(r=>`<button class="seg" data-yrate="${r}" aria-pressed="${r===1}">${r}×</button>`).join("")}
       <span class="muted small fa-time" data-ynow></span></div>
@@ -3526,12 +3527,15 @@ $("#themeBtn").addEventListener("click",()=>{const r=document.documentElement;co
 
 /* ---------- 通勤朗讀：單一 <audio> 連續換曲＋Media Session，鎖屏可續播 ----------
    換曲一定要在 ended 事件裡「同步」設定 src 並 play()，中間不可用 setTimeout 或 await，否則鎖屏後會停。 */
-const CMV={read:["大蒨老師朗讀",["read"]],nat:["蕭博士 一般語速",["nat"]],chant:["蕭博士 朗誦讀經",["chant"]],slow:["蕭博士 慢速分解",["slow"]],zh:["蕭博士 中文翻譯",["zh"]],ez:["英文一般語速＋中文翻譯",["nat","zh"]]};
+const CMV={read:["大蒨老師朗讀",["read"]],yian:["奕安老師示範（第一冊）",["yian"]],nat:["蕭博士 一般語速",["nat"]],chant:["蕭博士 朗誦讀經",["chant"]],slow:["蕭博士 慢速分解",["slow"]],zh:["蕭博士 中文翻譯",["zh"]],ez:["英文一般語速＋中文翻譯",["nat","zh"]]};
 var CM={a:$("#cmAudio"),vol:store.get("cmVol","v1"),off:store.get("cmOff",{}),voice:store.get("cmVoice","read"),loop:store.get("cmLoop","all"),rep:store.get("cmRep",1),rate:store.get("cmRate",1),sleep:0,cur:null,done:0,blob:{},live:false,err:false};
 if(!VOLS[CM.vol])CM.vol="v1"; if(!CMV[CM.voice])CM.voice="read";
 const cmIco=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4v16l13-8z"}"/></svg>`;
 const cmKey=s=>`v${s.vol}-${pad(s.no)}`;
-function cmSrc(s,p){const d=DETAIL[cmKey(s)]||{};return p==="read"?d.read:vlSrc(d,p)}
+function cmSrc(s,p){const d=DETAIL[cmKey(s)]||{};return p==="read"?d.read:p==="yian"?(s.vol===1?`audio/${cmKey(s)}-yian.mp3`:""):vlSrc(d,p)}
+function cmHas(s){return CMV[CM.voice][1].some(p=>cmSrc(s,p))}
+/* 奕安老師目前只有第一冊：切到沒有音檔的冊別時改回大蒨老師 */
+function cmVoiceFit(){const o=$('#cmVoice option[value="yian"]'),has=songsOf(CM.vol).some(s=>s.vol===1);o.disabled=!has;if(!has&&CM.voice==="yian"){CM.voice="read";store.set("cmVoice","read");$("#cmVoice").value="read";$("#cmMsg").textContent="這一冊沒有奕安老師音檔，已改為大蒨老師朗讀"}}
 function cmOn(s){return !(CM.off[CM.vol]||[]).includes(cmKey(s))}
 function cmQueue(){return songsOf(CM.vol).flatMap((s,i)=>cmOn(s)?CMV[CM.voice][1].map((p,j)=>({s,p,j,i,u:cmSrc(s,p)})).filter(x=>x.u):[])}
 function cmAt(q){return CM.cur?q.findIndex(x=>x.u===CM.cur.u):-1}
@@ -3604,8 +3608,9 @@ function cmUi(){
   if(x)$("#cmBarNow").textContent=`${x.s.zh} ${x.s.en}`;$("#cmBarPlay").textContent=on?"暫停":"繼續";
 }
 function cmDraw(){
+  cmVoiceFit();
   $$("#cmVol .seg").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===CM.vol));
-  $("#cmList").innerHTML=songsOf(CM.vol).map(s=>{const k=cmKey(s);return `<li class="cm-it" data-k="${k}"><label for="cm-${k}"><input type="checkbox" id="cm-${k}" ${cmOn(s)?"checked":""} aria-label="加入播放：${s.zh}"></label><span class="t" data-cmgo="${k}"><b>${CM.vol==="pick"?"":pad(s.no)+" "}${s.zh}</b><span>${esc(s.en)}</span></span><button data-cmgo="${k}" aria-label="從${s.zh}開始播放">${cmIco(false)}</button></li>`}).join("");
+  $("#cmList").innerHTML=songsOf(CM.vol).map(s=>{const k=cmKey(s),has=cmHas(s);return `<li class="cm-it${has?"":" na"}" data-k="${k}"><label for="cm-${k}"><input type="checkbox" id="cm-${k}" ${cmOn(s)&&has?"checked":""} ${has?"":"disabled"} aria-label="加入播放：${s.zh}"></label><span class="t" data-cmgo="${k}"><b>${CM.vol==="pick"?"":pad(s.no)+" "}${s.zh}</b><span>${has?esc(s.en):"奕安老師尚無此首音檔"}</span></span><button data-cmgo="${k}" ${has?"":"disabled"} aria-label="從${s.zh}開始播放">${cmIco(false)}</button></li>`}).join("");
   cmUi();
 }
 function cmSetOff(l){CM.off[CM.vol]=l;store.set("cmOff",CM.off);cmDraw()}
@@ -3620,9 +3625,9 @@ $("#cmRep").addEventListener("change",e=>{CM.rep=+e.target.value;store.set("cmRe
 $("#cmRate").addEventListener("change",e=>{CM.rate=+e.target.value;store.set("cmRate",CM.rate);CM.a.defaultPlaybackRate=CM.a.playbackRate=CM.rate});
 $("#cmSleep").addEventListener("change",e=>{const m=+e.target.value;CM.sleep=m?Date.now()+m*6e4:0;if(m){const d=new Date(CM.sleep);$("#cmMsg").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())} 停止播放`}else $("#cmMsg").textContent=""});
 $("#cmVoice").addEventListener("change",e=>{const on=!CM.a.paused,i=CM.cur&&CM.cur.i;CM.voice=e.target.value;store.set("cmVoice",CM.voice);CM.done=0;
-  if(CM.cur){const x=cmQueue().find(y=>y.i===i)||cmQueue()[0];if(x&&on)cmPlay(x);else{cmPause();CM.cur=x||null;if(x)CM.a.src=CM.blob[x.u]||x.u}}cmUi()});
+  if(CM.cur){const x=cmQueue().find(y=>y.i===i)||cmQueue()[0];if(x&&on)cmPlay(x);else{cmPause();CM.cur=x||null;if(x)CM.a.src=CM.blob[x.u]||x.u}}cmDraw()});
 $("#cmList").addEventListener("change",e=>{const k=e.target.closest(".cm-it").dataset.k,o=new Set(CM.off[CM.vol]||[]);e.target.checked?o.delete(k):o.add(k);CM.off[CM.vol]=[...o];store.set("cmOff",CM.off);cmUi()});
-$("#cmList").addEventListener("click",e=>{const b=e.target.closest("[data-cmgo]");if(!b)return;const k=b.dataset.cmgo,o=CM.off[CM.vol]||[];if(o.includes(k))cmSetOff(o.filter(x=>x!==k));CM.done=0;$("#cmMsg").textContent="";cmPlay(cmQueue().find(x=>cmKey(x.s)===k))});
+$("#cmList").addEventListener("click",e=>{const b=e.target.closest("[data-cmgo]");if(!b)return;if(b.closest(".na"))return;const k=b.dataset.cmgo,o=CM.off[CM.vol]||[];if(o.includes(k))cmSetOff(o.filter(x=>x!==k));CM.done=0;$("#cmMsg").textContent="";cmPlay(cmQueue().find(x=>cmKey(x.s)===k))});
 $("#cmAll").addEventListener("click",()=>cmSetOff([]));
 $("#cmNone").addEventListener("click",()=>cmSetOff(songsOf(CM.vol).map(cmKey)));
 $("#cmStar").addEventListener("click",()=>{const L=songsOf(CM.vol),s=L.filter(x=>isStar(sKey(x)));if(!s.length){$("#cmCount").textContent="這一項還沒有星號曲目";return}cmSetOff(L.filter(x=>!s.includes(x)).map(cmKey))});
