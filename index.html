@@ -1972,6 +1972,8 @@ const FULL_READ={v1:"audio/v1-read-full.mp3",v2:"audio/v2-read-full.mp3",v3:"aud
 const READ_CH={v1:[0,12.11,34.17,46.33,63.66,102.59,125.15,146.2,153.67,165.43,182.18,203.42,218.46,233.2],
   v2:[0,16.5,35.67,51.26,67.62,79.86,99.38,116.64,129.4,138.34,159.96,169.41,196.55,208.91],
   v3:[0,34.76,51.83,63.66,77.86,91.18,105.37,128.51,141.78,152.64,165.43,183.87,204.07,211.97]};
+/* 奕安老師全冊示範（認證示範影片的聲音）：ch 為每首的起點秒數 */
+const YIAN={v1:{src:"audio/v1-yian-full.mp3",ch:[0,13.8,26,34.4,50.3,73,88,102.9,112.3,123.9,140.8,156.7,169.3,182.9]}};
 const FULL_AUDIO={v1:"audio/v1-full.mp3",v2:"audio/v2-full.mp3",v3:"audio/v3-full.mp3"};
 const CHAPTERS={v1:[],v2:[0,23.78,45.28,63.04,88.27,99.99,123.65,151.81,169.4,179.72,208.22,219.71,257.73,269.09],v3:[0,43.73,70.58,86.46,107.71,124.04,145.49,166.94,183.18,196.1,211.73,234.45,259.05,269.23]};
 /* 中文翻譯唸童謠（蕭博士中文翻譯文字），一行一句 */
@@ -2105,6 +2107,12 @@ function buildVol(k){
     <audio controls preload="metadata" src="${FULL_AUDIO[k]}" data-full="${k}"></audio>
     <div class="row"><span class="muted small">播放速度</span>${[0.75,0.9,1,1.25].map(r=>`<button class="seg" data-frate="${k}:${r}" aria-pressed="${r===1}">${r}×</button>`).join("")}
       <span class="muted small fa-time" data-ftime="${k}"></span></div>
+  </div>`:""}
+  ${YIAN[k]?`<div class="sheet full-audio" data-yian="${k}">
+    <div class="sec-head"><span class="pill" role="heading" aria-level="3">奕安老師全冊示範</span><span class="muted small">一次連續唸完 14 首，可對照認證節奏</span></div>
+    <audio controls preload="metadata" src="${YIAN[k].src}"></audio>
+    <div class="row"><span class="muted small">播放速度</span>${[0.75,0.9,1,1.25].map(r=>`<button class="seg" data-yrate="${r}" aria-pressed="${r===1}">${r}×</button>`).join("")}
+      <span class="muted small fa-time" data-ynow></span></div>
   </div>`:""}
   <div class="sheet">
     <div class="sec-head"><span class="pill" role="heading" aria-level="3">曲目清單</span><span class="muted" style="font-size:.9rem">點曲名進入曲目頁；🔊 唸英文曲名</span><button class="btn read-all" data-readall="${k}">${FULL_READ[k]?"▶ 大蒨老師全冊朗讀":"▶ 全冊連續朗讀"}</button></div>
@@ -3361,6 +3369,9 @@ document.addEventListener("click",async e=>{
 });
 
 /* ---------- 全冊示範音檔 ---------- */
+$$("[data-yian]").forEach(box=>{const k=box.dataset.yian,a=box.querySelector("audio"),ch=YIAN[k].ch,L=songsOf(k);
+  a.addEventListener("timeupdate",()=>{let i=ch.length-1;while(i>0&&a.currentTime<ch[i])i--;box.querySelector("[data-ynow]").textContent=`第 ${i+1} 首 ${L[i].zh}`});
+  box.addEventListener("click",e=>{const b=e.target.closest("[data-yrate]");if(!b)return;a.playbackRate=+b.dataset.yrate;box.querySelectorAll("[data-yrate]").forEach(x=>x.setAttribute("aria-pressed",x===b))})});
 function fullEl(k){return $(`audio[data-full="${k}"]`)}
 function playChapter(k,i,el){
   const a=el||fullEl(k)||new Audio(FULL_AUDIO[k]),ch=CHAPTERS[k];if(!ch||ch[i]==null)return false;
